@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { articleFromPayload, examplesForChoice, lookupTerm, sensesFromPayload } from './senses.ts'
+import { articleFromPayload, articleFromWiktionary, examplesForChoice, lookupTerm, sensesFromPayload } from './senses.ts'
 
 describe('подсказка словаря', () => {
   it('берёт одно английское слово', () => {
@@ -57,6 +57,31 @@ describe('подсказка словаря', () => {
       'Second use.',
       'Third use.',
       'Fourth use.',
+    ])
+  })
+
+  it('берёт английские значения Wiktionary и живой пример', () => {
+    const article = articleFromWiktionary({
+      en: [
+        {
+          partOfSpeech: 'Noun',
+          definitions: [
+            { definition: '' },
+            {
+              definition: 'A collection of <a href="/wiki/sheet">sheets</a> of paper.',
+              examples: ['custard apple', 'She opened the <b>book</b> to page 37 and began to read aloud.'],
+            },
+          ],
+        },
+      ],
+      other: [{ partOfSpeech: 'Noun', definitions: [{ definition: 'alternative form of appel' }] }],
+    })
+    expect(article.senses).toEqual([
+      {
+        partOfSpeech: 'noun',
+        definition: 'A collection of sheets of paper.',
+        example: 'She opened the book to page 37 and began to read aloud.',
+      },
     ])
   })
 
