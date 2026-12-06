@@ -174,8 +174,25 @@ button.icon-btn { border: 0; background: transparent; padding: 0; cursor: pointe
 .page {
   max-width: 46rem;
   margin: 0 auto;
-  padding: 1rem 1.1rem calc(2rem + env(safe-area-inset-bottom));
+  padding: 1rem 1.1rem 1rem;
 }
+
+.feedback {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.4rem 1.1rem calc(2rem + env(safe-area-inset-bottom));
+}
+
+.feedback form {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.feedback textarea { min-height: 6.5rem; }
 
 .stack { display: grid; gap: 1rem; }
 

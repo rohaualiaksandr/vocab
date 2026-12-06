@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { startFolderBackup } from './backup/folder.ts'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { DeckView } from './views/DeckView.tsx'
@@ -49,8 +49,48 @@ function AppShell() {
             <Route path="/settings" element={<SettingsView />} />
           </Routes>
         </main>
+        <Feedback />
         {chatOpen ? <ChatPanel onClose={() => setChatOpen(false)} /> : null}
       </div>
+  )
+}
+
+const FEEDBACK_ADDRESS = 'rogovalexandr2@gmail.com'
+
+function Feedback() {
+  const [message, setMessage] = useState('')
+  const text = message.trim()
+
+  function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!text) return
+    const subject = encodeURIComponent('Vocab feedback')
+    const body = encodeURIComponent(text)
+    window.location.href = `mailto:${FEEDBACK_ADDRESS}?subject=${subject}&body=${body}`
+  }
+
+  return (
+    <footer className="feedback">
+      <form onSubmit={send}>
+        <h2>Feedback</h2>
+        <label>
+          Message
+          <textarea
+            value={message}
+            rows={3}
+            maxLength={1500}
+            required
+            placeholder="What should change?"
+            onChange={(event) => setMessage(event.target.value)}
+          />
+        </label>
+        <div className="row-actions">
+          <button type="submit" className="btn btn-primary" disabled={!text}>
+            Send
+          </button>
+        </div>
+      </form>
+    </footer>
   )
 }
 
