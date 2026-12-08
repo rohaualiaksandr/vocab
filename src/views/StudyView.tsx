@@ -4,6 +4,7 @@ import { answerCard, openStudySession, type StudyScope } from '../data/library.t
 import { errorMessage, useSnapshot } from '../data/useSnapshot.ts'
 import type { Card, MediaRecord } from '../model/types.ts'
 import { CardPhoto } from '../pictures/preview.tsx'
+import { ListenButton } from '../speech/ListenButton.tsx'
 import type { StudyOrder, StudySet } from '../srs/schedule.ts'
 
 function emptyStudy(set: StudySet, activeCount: number): { title: string; body: string } {
@@ -177,7 +178,10 @@ export function StudyView({ kind }: { kind: StudyScope['type'] }) {
         <section className="face">
           <CardPhoto bytes={bytesFor(data?.media ?? [], current)} alt="" className="study-photo" />
           <p className="eyebrow">Word</p>
-          <p className="word">{current.front}</p>
+          <div className="word-line">
+            <p className="word">{current.front}</p>
+            <ListenButton text={current.front} />
+          </div>
           {revealed ? (
             <>
               <p className="eyebrow">Meaning</p>
@@ -187,7 +191,12 @@ export function StudyView({ kind }: { kind: StudyScope['type'] }) {
                   <p className="eyebrow">Examples</p>
                   <ul className="study-examples">
                     {current.examples.map((example) => (
-                      <li key={example}>{example}</li>
+                      <li key={example}>
+                        <span className="example-line">
+                          <span>{example}</span>
+                          <ListenButton text={example} />
+                        </span>
+                      </li>
                     ))}
                   </ul>
                 </>

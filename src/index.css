@@ -369,9 +369,29 @@ textarea { min-height: 9rem; resize: vertical; line-height: 1.45; }
 
 .card-front { margin: 0; font-family: Palatino, "Iowan Old Style", Georgia, serif; font-size: 1.35rem; }
 
+.word-line {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 100%;
+}
+
+.face .word-line { justify-content: center; }
+
 .card-back { margin: 0.15rem 0 0; color: var(--muted); }
-.card-examples, .study-examples { margin: 0.35rem 0 0; padding-left: 1.1rem; color: var(--muted); }
-.card-examples li + li, .study-examples li + li { margin-top: 0.2rem; }
+.card-examples, .study-examples { margin: 0.35rem 0 0; padding-left: 0; list-style: none; color: var(--muted); }
+.card-examples li + li, .study-examples li + li { margin-top: 0.45rem; }
+
+.example-line {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+}
+
+.example-line > span { min-width: 0; }
+
+.face .example-line { justify-content: center; }
 .examples-editor { display: grid; gap: 0.45rem; }
 .field-label { margin: 0; }
 .example-row { display: flex; gap: 0.45rem; align-items: center; }

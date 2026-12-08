@@ -13,6 +13,7 @@ import { compareByCreated } from '../model/tree.ts'
 import type { Card, MediaRecord, Settings } from '../model/types.ts'
 import { PictureField } from './PictureField.tsx'
 import { CardPhoto } from '../pictures/preview.tsx'
+import { ListenButton } from '../speech/ListenButton.tsx'
 
 export function DeckView() {
   const { deckId = '' } = useParams()
@@ -157,12 +158,20 @@ export function DeckView() {
                 <div className="card-row">
                   <div>
                     <CardPhoto bytes={bytesFor(data.media, deck.id, card.image)} alt={card.front} className="card-photo" />
-                    <p className="card-front">{card.front}</p>
+                    <div className="word-line">
+                      <p className="card-front">{card.front}</p>
+                      <ListenButton text={card.front} />
+                    </div>
                     <p className="card-back">{card.back}</p>
                     {card.examples.length > 0 ? (
                       <ul className="card-examples">
                         {card.examples.map((example) => (
-                          <li key={example}>{example}</li>
+                          <li key={example}>
+                            <span className="example-line">
+                              <span>{example}</span>
+                              <ListenButton text={example} />
+                            </span>
+                          </li>
                         ))}
                       </ul>
                     ) : null}
@@ -518,6 +527,7 @@ function CardForm({
                 setExamples(next)
               }}
             />
+            <ListenButton text={example} />
             <button
               type="button"
               className="btn btn-quiet"
